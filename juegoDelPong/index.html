@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>El Pong</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="main.js" defer></script>
+</head>
+<body>
+
+    <div>        
+        <div id="menu-inicio" class="screen">
+            <h1>THE PONG</h1>            
+            <div>
+                <label>Modo de juego:</label>
+                <select id="modo-juego">
+                    <option value="1">1 Jugador</option>
+                    <option value="2">2 Jugadores</option>
+                </select>
+            </div>
+
+            <div>
+                <input type="text" id="nombre-j1" placeholder="Nombre Jugador 1">
+                <input type="text" id="nombre-j2" placeholder="Nombre Jugador 2">
+            </div>
+
+            <div>
+                <label>Dificultad:</label>
+                <input type="range" id="velocidad-bola" min="1" max="10" value="5">
+            </div>
+
+            <button onclick="mostrarConfiguracion()">Configuración</button>
+            <button id="btn-comenzar">¡EMPEZAR!</button>
+        </div>
+
+        <div id="menu-config" style="display: none">
+    <h2>Configuración de Controles</h2>
+
+    <div id="config-j1">
+        <h3>Jugador 1</h3>
+        <input type="radio" id="j1-teclado" name="control-j1" value="teclado" checked>
+        <label for="j1-teclado">Teclado (W/S)</label>
+
+        <input type="radio" id="j1-raton" name="control-j1" value="raton">
+        <label for="j1-raton">Ratón</label>
+    </div>
+
+    <br>
+
+    <div id="config-j2">
+        <h3>Jugador 2</h3>
+        <input type="radio" id="j2-teclado" name="control-j2" value="teclado" checked>
+        <label for="j2-teclado">Teclado (Flechas)</label>
+
+        <input type="radio" id="j2-raton" name="control-j2" value="raton">
+        <label for="j2-raton">Ratón</label>
+    </div>
+
+    <br>
+    <button onclick="volverAlMenu()">Guardar y Volver</button>
+</div>
+            </div>
+            <button onclick="volverAlMenu()">Guardar y Volver</button>
+        </div>
+
+        <div id="escena-juego" class="screen" style="display:none;">
+            <div id="marcador">
+                <span id="label-j1">P1</span>: <span id="puntos-j1">0</span>
+                &nbsp;&nbsp;&nbsp;
+                <span id="label-j2">P2</span>: <span id="puntos-j2">0</span>
+            </div>
+            <canvas id="pongCanvas" width="800" height="400"></canvas>
+            <br>
+            <button id="btn-salir">Salir del Juego</button>
+        </div>
+
+    </div>
+
+    <dialog id="modal-salir">
+        <p>¿Realmente deseas salir? Se perderá el progreso actual.</p>
+        <button id="confirmar-salir">Sí, salir</button>
+        <button onclick="this.closest('dialog').close()">Cancelar</button>
+    </dialog>
+
+    <script src="script.js"></script>
+</body>
+</html>
+
